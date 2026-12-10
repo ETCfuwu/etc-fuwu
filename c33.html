@@ -1,267 +1,117 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>页面访问提示</title>
-<style>
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-}
-body{
-    background-color: #f5f7fa;
-}
-.mask{
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 24, 64, 0.55);
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-.card{
-    width: 100%;
-    max-width: 360px;
-    background: #ffffff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0,32,80,0.15);
-}
-.card-header{
-    background: linear-gradient(135deg, #1967d2, #2b7de9);
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-}
-.card-header .icon{
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-.card-header h2{
-    font-size: 18px;
-    font-weight: 600;
-}
-.card-body{
-    padding: 20px 24px 24px;
-    text-align: center;
-}
-.card-body p{
-    font-size: 14px;
-    color: #545b68;
-    line-height: 1.7;
-    margin-bottom: 14px;
-}
-.tip-notice{
-    background-color: #f0f6ff;
-    border-radius: 10px;
-    padding: 14px;
-    text-align: left;
-    font-size: 13px;
-    color: #2258aa;
-    line-height: 1.6;
-    margin-bottom:14px;
-}
-/* CSS绘制操作示意图 */
-.demo-box{
-    background:#fff;
-    border:1px solid #dde6f5;
-    border-radius:10px;
-    padding:12px;
-    margin-bottom:20px;
-}
-.phone{
-    width:140px;
-    height:240px;
-    border:2px solid #333;
-    border-radius:16px;
-    margin:0 auto;
-    position:relative;
-    overflow:hidden;
-}
-.phone-top{
-    height:24px;
-    background:#eee;
-}
-.phone-content{
-    height:calc(100% - 24px);
-    background:#f7f8fa;
-    padding:8px;
-    position:relative;
-}
-.dot-menu{
-    position:absolute;
-    top:10px;
-    right:10px;
-    display:flex;
-    gap:3px;
-}
-.dot{
-    width:5px;height:5px;
-    background:#333;
-    border-radius:50%;
-}
-.arrow{
-    position:absolute;
-    top:32px;
-    right:6px;
-    font-size:22px;
-    color:#d93025;
-    font-weight:bold;
-}
-.menu-pop{
-    position:absolute;
-    top:40px;
-    right:6px;
-    width:90px;
-    background:#fff;
-    border-radius:6px;
-    box-shadow:0 2px 8px #0002;
-    font-size:9px;
-    padding:6px;
-    text-align:center;
-    color:#222;
-}
-.menu-pop .item{
-    line-height:14px;
-}
-.demo-title{
-    font-size:12px;
-    color:#444;
-    margin-top:10px;
-}
-
-.btn{
-    width: 100%;
-    border: none;
-    border-radius: 10px;
-    padding: 13px 0;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.2s ease;
-    margin-bottom: 12px;
-}
-.btn:active{
-    opacity: 0.88;
-}
-.btn-main{
-    background-color: #1967d2;
-    color: #ffffff;
-}
-.btn-close{
-    background-color: #f2f4f7;
-    color: #444954;
-}
-.footer-text{
-    font-size:12px;
-    color:#90959f;
-    margin-top: 4px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>正在跳转</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f0f6ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .tip-box {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      padding: 28px 22px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #cce0f5;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(19, 102, 199, 0.08);
+    }
+    .tip-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #0f4c93;
+      margin-bottom: 12px;
+    }
+    .tip-desc {
+      font-size: 14px;
+      color: #33547a;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      background: #1366c7;
+      color: #fff;
+      border-radius: 9px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .copy-btn:active { opacity: 0.85; }
+  </style>
 </head>
 <body>
-<div class="mask" id="mask">
-    <div class="card">
-        <div class="card-header">
-            <div class="icon">🔗</div>
-            <h2>访问提示</h2>
-        </div>
-        <div class="card-body">
-            <p>当前业务页面暂不支持在微信内置浏览器正常使用，为保障功能完整可用，请使用系统浏览器访问。</p>
-            <div class="tip-notice" id="tipBox"></div>
 
-            <!-- 示意图容器，JS切换安卓/苹果 -->
-            <div class="demo-box">
-                <div class="phone" id="phoneWrap">
-                    <div class="phone-top"></div>
-                    <div class="phone-content">
-                        <div class="dot-menu">
-                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        </div>
-                        <div class="arrow">↓</div>
-                        <div class="menu-pop" id="menuText">
-                            <div class="item">在浏览器打开</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="demo-title" id="demoTitle">操作示意图</div>
-            </div>
+  <!-- 微信内显示：复制链接引导 -->
+  <div class="tip-box" id="tipBox">
+    <p class="tip-title">温馨提示</p>
+    <p class="tip-desc">
+      微信内暂不支持直接打开，请点击下方按钮复制链接，<br>
+      再打开手机浏览器粘贴访问。
+    </p>
+    <button class="copy-btn" id="copyBtn">复制页面链接</button>
+  </div>
 
-            <button class="btn btn-main" id="actionBtn"></button>
-            <button class="btn btn-close" id="closeBtn">知道了</button>
-            <div class="footer-text" id="footerTip"></div>
-        </div>
-    </div>
-</div>
+  <script>
+    // 目标跳转地址（浏览器打开后跳到这里）
+    var TARGET_URL = 'https://www.baidu.com';
 
-<script>
-// ========== 配置 ==========
-const targetUrl = "https://baidu.com"; // 你的最终ETC业务页面
-const jumpDownloadUrl = "https://files.jiandaoyun.com/1966940d-55ca-4d03-9ad8-504165e21d17?attname=ETC%E5%8A%A9%E6%89%8B%20-%20%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83_20261209085645.docx&e=1798073999&token=IAM-0WcXoIsrkVmXepo5BSXTXDcIPX-DF4zkUslHbLwm:Km7lEJWOj86tdknDCAv_c8rCmQs=";
-
-const tipBox = document.getElementById('tipBox');
-const actionBtn = document.getElementById('actionBtn');
-const mask = document.getElementById('mask');
-const closeBtn = document.getElementById('closeBtn');
-const menuText = document.getElementById('menuText');
-const demoTitle = document.getElementById('demoTitle');
-const footerTip = document.getElementById('footerTip');
-
-function isWeChat(){
-    return /MicroMessenger/i.test(navigator.userAgent);
-}
-function isIOS(){
-    return /iPhone|iPad|iPod/i.test(navigator.userAgent);
-}
-function isAndroid(){
-    return /Android/i.test(navigator.userAgent);
-}
-
-if(!isWeChat()){
-    mask.style.display = 'none';
-    window.location.href = targetUrl;
-}else{
-    if(isAndroid()){
-        tipBox.innerText = '安卓设备：点击下方按钮，唤起微信弹窗【即将离开微信，在浏览器打开】，选择【允许】后使用系统浏览器访问业务页面。';
-        actionBtn.innerText = '唤起浏览器打开';
-        menuText.innerHTML = `<div class="item">允许</div>`;
-        demoTitle.innerText = "安卓微信操作示意";
-        footerTip.innerText = "提示：效果依赖微信版本，部分机型可能存在差异";
-        actionBtn.onclick = function(){
-            window.location.href = jumpDownloadUrl;
-        }
-    }else if(isIOS()){
-        tipBox.innerText = '苹果设备：微信无法直接唤起Safari浏览器。您可复制链接，打开Safari粘贴访问；或点击右上角「···」，选择【在Safari中打开】。';
-        actionBtn.innerText = '复制访问链接';
-        menuText.innerHTML = `<div class="item">在Safari中打开</div>`;
-        demoTitle.innerText = "苹果微信操作示意";
-        footerTip.innerText = "受微信安全策略限制，iOS不支持直接跳转";
-        actionBtn.onclick = function(){
-            navigator.clipboard.writeText(targetUrl).then(()=>{
-                alert('链接复制成功！请前往Safari粘贴访问');
-            }).catch(()=>{
-                alert('复制失败，请手动复制链接：' + targetUrl);
-            })
-        }
-    }else{
-        tipBox.innerText = '当前环境限制，建议复制链接后使用系统浏览器访问';
-        actionBtn.innerText = '复制访问链接';
-        menuText.innerHTML = `<div class="item">在浏览器打开</div>`;
-        demoTitle.innerText = "操作示意图";
-        footerTip.innerText = "";
-        actionBtn.onclick = function(){
-            navigator.clipboard.writeText(targetUrl);
-        }
+    // 判断是否微信环境
+    function isWeChat() {
+      return navigator.userAgent.toLowerCase().indexOf('micromessenger') !== -1;
     }
-}
-closeBtn.onclick = function(){
-    mask.style.display = 'none';
-}
-</script>
+
+    // 复制当前页面链接
+    function copyLink() {
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          alert('链接复制成功，请打开浏览器粘贴访问');
+        }).catch(function () {
+          fallbackCopy(url);
+        });
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    // 兼容低版本微信/浏览器的复制方法
+    function fallbackCopy(text) {
+      var input = document.createElement('input');
+      input.value = text;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        alert('链接复制成功，请打开浏览器粘贴访问');
+      } catch (e) {
+        alert('复制失败，请手动复制地址栏链接');
+      }
+      document.body.removeChild(input);
+    }
+
+    if (isWeChat()) {
+      // 微信内：只显示复制引导，不跳转
+      document.getElementById('tipBox').style.display = 'block';
+      document.getElementById('copyBtn').addEventListener('click', copyLink);
+    } else {
+      // 非微信（手机浏览器/电脑浏览器）：直接跳转目标地址
+      window.location.replace(TARGET_URL);
+    }
+  </script>
+
 </body>
 </html>
