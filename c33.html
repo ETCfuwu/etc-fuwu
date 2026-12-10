@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>页面访问提示</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+body{
+    background-color: #f5f7fa;
+}
+.mask{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 24, 64, 0.55);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.card{
+    width: 100%;
+    max-width: 360px;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,32,80,0.15);
+}
+.card-header{
+    background: linear-gradient(135deg, #1967d2, #2b7de9);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+.card-header .icon{
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+.card-header h2{
+    font-size: 18px;
+    font-weight: 600;
+}
+.card-body{
+    padding: 24px;
+    text-align: center;
+}
+.card-body p{
+    font-size: 14px;
+    color: #545b68;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+.tip-notice{
+    background-color: #f0f6ff;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+    color: #2258aa;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+.btn{
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 0;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-bottom: 12px;
+}
+.btn:active{
+    opacity: 0.88;
+}
+.btn-main{
+    background-color: #1967d2;
+    color: #ffffff;
+}
+.btn-copy{
+    background-color: #ffffff;
+    color: #1967d2;
+    border:1px solid #1967d2;
+}
+.btn-close{
+    background-color: #f2f4f7;
+    color: #444954;
+}
+.footer-text{
+    font-size:12px;
+    color:#90959f;
+    margin-top: 6px;
+}
+</style>
+</head>
+<body>
+<div class="mask" id="mask">
+    <div class="card">
+        <div class="card-header">
+            <div class="icon">🔗</div>
+            <h2>访问提示</h2>
+        </div>
+        <div class="card-body">
+            <p>当前页面暂不支持在微信内置浏览器完整访问，为保障功能正常使用，请在系统浏览器打开。</p>
+            <div class="tip-notice" id="tipBox">
+                <!-- JS 填充安卓 / iOS 不同提示 -->
+            </div>
+            <button class="btn btn-main" id="actionBtn"></button>
+            <button class="btn btn-close" id="closeBtn">知道了</button>
+            <div class="footer-text">温馨提示：微信安全策略限制，部分跳转可能存在拦截</div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 目标链接，在这里修改成你要跳转的网址
+const targetUrl = "https://baidu.com";
+const tipBox = document.getElementById('tipBox');
+const actionBtn = document.getElementById('actionBtn');
+const mask = document.getElementById('mask');
+const closeBtn = document.getElementById('closeBtn');
+
+function isWeChat(){
+    return /MicroMessenger/i.test(navigator.userAgent);
+}
+function isIOS(){
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+function isAndroid(){
+    return /Android/i.test(navigator.userAgent);
+}
+
+if(!isWeChat()){
+    mask.style.display = 'none';
+    window.location.href = targetUrl;
+}else{
+    if(isAndroid()){
+        tipBox.innerText = '安卓设备：点击下方按钮，尝试唤起系统浏览器访问。如未自动跳转，请手动复制链接打开。';
+        actionBtn.innerText = '在浏览器打开';
+        actionBtn.onclick = function(){
+            window.location.href = targetUrl;
+        }
+    }else if(isIOS()){
+        tipBox.innerText = '苹果设备：微信无法直接唤起Safari浏览器。您可复制链接，打开Safari粘贴访问；或点击右上角「···」，选择在Safari中打开。';
+        actionBtn.innerText = '复制访问链接';
+        actionBtn.onclick = function(){
+            navigator.clipboard.writeText(targetUrl).then(()=>{
+                alert('链接已复制成功！请打开Safari浏览器粘贴访问');
+            }).catch(()=>{
+                alert('复制失败，请手动复制链接：' + targetUrl);
+            })
+        }
+    }else{
+        tipBox.innerText = '当前环境限制，建议复制链接后使用浏览器访问';
+        actionBtn.innerText = '复制访问链接';
+        actionBtn.onclick = function(){
+            navigator.clipboard.writeText(targetUrl);
+        }
+    }
+}
+closeBtn.onclick = function(){
+    mask.style.display = 'none';
+}
+</script>
+</body>
+</html>
